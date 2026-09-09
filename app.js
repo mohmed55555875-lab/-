@@ -1,0 +1,6 @@
+const $=s=>document.querySelector(s);const log=m=>{$('#log').insertAdjacentHTML('afterbegin',`<div>${new Date().toLocaleTimeString('ar-IQ')} — ${m}</div>`)};
+let connected=false;
+$('#connectBtn').onclick=()=>{connected=!connected;$('#status').textContent=connected?'متصل':'غير متصل';$('#status').className='status '+(connected?'online':'offline');$('#connectBtn').textContent=connected?'قطع الاتصال':'اتصال بالجهاز';log(connected?'تم الاتصال بالواجهة.':'تم قطع الاتصال.');};
+$('#power').onclick=()=>{if(!connected){log('اتصل بالجهاز أولًا.');return}const on=!$('#power').classList.contains('on');$('#power').classList.toggle('on',on);$('#power').setAttribute('aria-pressed',on);log(on?'تم تشغيل الجهاز.':'تم إيقاف الجهاز.');};
+$('#frequency').oninput=e=>{$('#freqValue').textContent=e.target.value+' kHz';if(connected)log('تم تغيير التردد إلى '+e.target.value+' kHz.');};
+setInterval(()=>{if(!connected||!$('#power').classList.contains('on'))return;const detected=Math.random()>.72;$('#motion').textContent=detected?'تم اكتشاف حركة':'لا توجد حركة';$('#motion').classList.toggle('detected',detected);if(detected)log('تم اكتشاف حركة بواسطة الحساس.');},4000);
