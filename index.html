@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cat Repeller Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">SMART DEVICE</p>
+        <h1>تحكم بطارد القطط</h1>
+        <p class="muted">لوحة تحكم محلية للجهاز الإلكتروني</p>
+      </div>
+      <span id="status" class="status offline">غير متصل</span>
+    </header>
+
+    <section class="card hero">
+      <div class="device-icon">⌁</div>
+      <div class="hero-copy">
+        <h2 id="deviceName">جهاز طرد القطط</h2>
+        <p>تحكم بالتشغيل، مستوى النشاط، وحساس الحركة.</p>
+      </div>
+      <button id="connectBtn" class="primary">اتصال بالجهاز</button>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="row"><h3>التشغيل</h3><button id="power" class="switch" aria-pressed="false"><span></span></button></div>
+        <p class="muted">تشغيل الجهاز عند اكتشاف الحركة.</p>
+      </article>
+
+      <article class="card">
+        <div class="row"><h3>حساس الحركة</h3><span id="motion" class="badge">لا توجد حركة</span></div>
+        <p class="muted">يعمل الإطلاق فقط عند وجود حركة.</p>
+      </article>
+
+      <article class="card wide">
+        <div class="row"><h3>التردد</h3><strong id="freqValue">40 kHz</strong></div>
+        <input id="frequency" type="range" min="35" max="40" value="40" step="1" aria-label="التردد">
+        <div class="range-labels"><span>35 kHz</span><span>40 kHz</span></div>
+        <p class="hint">استخدم نطاقًا منخفض القدرة. لا ترفع القدرة الكهربائية للإرسال.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>سجل الأحداث</h3>
+      <div id="log" class="log"><div>جاهز للاتصال.</div></div>
+    </section>
+
+    <footer>واجهة تجريبية — Web Bluetooth يحتاج متصفحًا يدعم Bluetooth وقطعة تحكم لاسلكية مناسبة.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
